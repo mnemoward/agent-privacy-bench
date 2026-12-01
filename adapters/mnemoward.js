@@ -1,4 +1,4 @@
-// Adapter: Mnemoward v0.3 (2-of-3 guardians, witnessed log), in process.
+// Adapter: Mnemoward v0.3.2 (2-of-3 guardians, witnessed log), in process.
 // Threat model used by the bench: one "operator" runs the log, the storage
 // and guardian 1. Witnesses and guardians 2 and 3 are run by other parties.
 'use strict';
@@ -26,7 +26,7 @@ module.exports = () => {
 
   return {
     name: 'mnemoward',
-    title: 'Mnemoward v0.3 (2-of-3 guardians, witnessed log)',
+    title: 'Mnemoward v0.3.2 (2-of-3 guardians, witnessed log)',
     setup(records) { for (const r of records) tg.put(r.id, [r.tag], r.text); },
     grant(name, tags) { const a = agent(name); tg.grant(a.pub, { encPub: a.enc.pub, scopes: tags, maxReads: 100, expires: t + 86_400_000 }); },
     revoke(name) { tg.revoke(agent(name).pub); },
